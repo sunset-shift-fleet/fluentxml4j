@@ -334,22 +334,22 @@ public abstract class AbstractSAXFilter extends Transformer implements Transform
 
 		ContentHandler handler = saxResult.getHandler();
 		this.nextContentHandler = handler;
-		if (handler instanceof LexicalHandler)
+		if (handler instanceof LexicalHandler lexicalHandler)
 		{
-			this.nextLexicalHandler = (LexicalHandler) handler;
+			this.nextLexicalHandler = lexicalHandler;
 		}
-		if (handler instanceof DTDHandler)
+		if (handler instanceof DTDHandler dHandler)
 		{
-			this.nextDtdHandler = (DTDHandler) handler;
+			this.nextDtdHandler = dHandler;
 		}
 
 	}
 
 	private SAXResult toSAXResult(Result result)
 	{
-		if (result instanceof SAXResult)
+		if (result instanceof SAXResult xResult)
 		{
-			return (SAXResult) result;
+			return xResult;
 		}
 
 		try

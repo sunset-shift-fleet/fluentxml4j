@@ -21,9 +21,8 @@ class XMLEventWriterProxy
 					public Object invoke(Object proxy, Method method, Object[] args) throws Throwable
 					{
 						this.closed = this.closed || "close".equals(method.getName());
-						if (autoFlush && "add".equals(method.getName()) && args.length == 1 && args[0] instanceof XMLEvent)
+						if (autoFlush && "add".equals(method.getName()) && args.length == 1 && args[0] instanceof XMLEvent event)
 						{
-							XMLEvent event = (XMLEvent) args[0];
 							Object result = method.invoke(delegate, args);
 							if (event != null && event.isEndDocument())
 							{
@@ -31,10 +30,8 @@ class XMLEventWriterProxy
 							}
 							return result;
 						}
-						else if (autoFlush && "add".equals(method.getName()) && args.length == 1 && args[0] instanceof XMLEventReader)
+						else if (autoFlush && "add".equals(method.getName()) && args.length == 1 && args[0] instanceof XMLEventReader rd)
 						{
-
-							XMLEventReader rd = (XMLEventReader) args[0];
 							while (rd.hasNext())
 							{
 								XMLEvent event = rd.nextEvent();
