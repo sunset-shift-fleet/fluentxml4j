@@ -12,13 +12,13 @@ interface ToStringConverter
 		{
 			return null;
 		}
-		else if (node instanceof Text text)
+		else if (node instanceof Text)
 		{
-			return text.getData();
+			return ((Text) node).getData();
 		}
-		else if (node instanceof Attr attr)
+		else if (node instanceof Attr)
 		{
-			return attr.getValue();
+			return ((Attr) node).getValue();
 		}
 
 		return node.toString();
